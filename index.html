@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Un Regalo di Natale per Te ✨</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Font eleganti natalizi -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti per l'esplosione di coriandoli e scintille -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Font Awesome per icone -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        night: '#0b1021',
+                        burgundy: '#4a0e1c',
+                        gold: {
+                            100: '#fbf5e6',
+                            300: '#eed49b',
+                            500: '#d4af37',
+                            700: '#aa820a',
+                        },
+                        cream: '#fdf8f0'
+                    },
+                    fontFamily: {
+                        serif: ['Cinzel', 'serif'],
+                        script: ['Great Vibes', 'cursive'],
+                        sans: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Sfondo elegante a gradiente Blu Notte / Rosso Borgogna */
+        body {
+            background: radial-gradient(circle at top center, #4a0e1c 0%, #1c0b19 45%, #0b1021 100%);
+            min-height: 100vh;
+            color: #fdf8f0;
+            overflow-x: hidden;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Canvas della neve fisso in background */
+        #snowCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Lucine natalizie in alto */
+        .lights-string {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 40px;
+            display: flex;
+            justify-content: space-around;
+            pointer-events: none;
+            z-index: 20;
+            overflow: hidden;
+        }
+
+        .bulb {
+            width: 12px;
+            height: 18px;
+            border-radius: 50%;
+            position: relative;
+            top: -4px;
+            animation: twinkle 2s infinite alternate ease-in-out;
+        }
+
+        .bulb::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: 3px;
+            width: 6px;
+            height: 6px;
+            background: #222;
+            border-radius: 2px;
+        }
+
+        .bulb.gold { background: #ffd700; box-shadow: 0 0 12px 4px rgba(255, 215, 0, 0.7); }
+        .bulb.red { background: #ff4d4d; box-shadow: 0 0 12px 4px rgba(255, 77, 77, 0.7); animation-delay: 0.7s; }
+        .bulb.cream { background: #fff5cc; box-shadow: 0 0 12px 4px rgba(255, 245, 204, 0.7); animation-delay: 1.3s; }
+
+        @keyframes twinkle {
+            0% { opacity: 0.4; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1.1); }
+        }
+
+        /* Testo effetto oro brillante */
+        .text-gold-gradient {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 10px rgba(212, 175, 55, 0.25);
+        }
+
+        /* Bordo dorato elegante */
+        .gold-border {
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7), inset 0 0 15px rgba(212, 175, 55, 0.1);
+        }
+
+        /* Animazione Pacco Regalo 3D / Interattivo */
+        .gift-container {
+            position: relative;
+            width: 190px;
+            height: 170px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            margin: 0 auto;
+        }
+
+        .gift-container:hover {
+            transform: scale(1.06);
+        }
+
+        .gift-container.shake {
+            animation: giftShake 0.6s ease-in-out infinite;
+        }
+
+        @keyframes giftShake {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-4deg); }
+            50% { transform: rotate(4deg); }
+            75% { transform: rotate(-2deg); }
+        }
+
+        .gift-box-body {
+            position: absolute;
+            bottom: 0;
+            left: 15px;
+            width: 160px;
+            height: 120px;
+            background: linear-gradient(135deg, #8b1228 0%, #5a0818 100%);
+            border-radius: 6px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6), inset 0 0 10px rgba(255,215,0,0.2);
+            border: 1px solid #d4af37;
+        }
+
+        /* Nastro verticale corpo */
+        .gift-box-body::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 28px;
+            height: 100%;
+            background: linear-gradient(to right, #b38728, #fcf6ba, #aa771c);
+        }
+
+        .gift-box-lid {
+            position: absolute;
+            top: 22px;
+            left: 5px;
+            width: 180px;
+            height: 40px;
+            background: linear-gradient(135deg, #a61c34 0%, #6e0d20 100%);
+            border-radius: 6px;
+            border: 1px solid #d4af37;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.5);
+            z-index: 3;
+            transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease;
+        }
+
+        /* Nastro verticale coperchio */
+        .gift-box-lid::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 28px;
+            height: 100%;
+            background: linear-gradient(to right, #b38728, #fcf6ba, #aa771c);
+        }
+
+        /* Fiocco dorato */
+        .gift-bow {
+            position: absolute;
+            top: -28px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 36px;
+            z-index: 4;
+        }
+
+        .bow-loop {
+            position: absolute;
+            width: 42px;
+            height: 32px;
+            border: 6px solid #e6c665;
+            border-radius: 50% 50% 0 50%;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+        }
+
+        .bow-loop.left {
+            left: -4px;
+            transform: rotate(-18deg);
+        }
+
+        .bow-loop.right {
+            right: -4px;
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(18deg);
+        }
+
+        .bow-center {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 22px;
+            height: 18px;
+            background: linear-gradient(135deg, #fcf6ba, #b38728);
+            border-radius: 6px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+
+        /* Stato aperto */
+        .gift-container.open .gift-box-lid {
+            transform: translateY(-130px) rotate(-18deg) scale(0.95);
+            opacity: 0;
+        }
+
+        .gift-container.open {
+            pointer-events: none;
+        }
+
+        /* Stellina fluttuante */
+        .floating-slow {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* Transizione fluida rivelazione */
+        .fade-in-up {
+            animation: fadeInUp 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-night">
+
+    <!-- Canvas per la neve che cade -->
+    <canvas id="snowCanvas"></canvas>
+
+    <!-- Ghirlanda di lucine natalizie in alto -->
+    <div class="lights-string" id="lightsString" aria-hidden="true"></div>
+
+    <!-- Pulsante discreto "Personalizza" in alto a destra -->
+    <button id="openCustomModal" class="fixed top-6 right-4 sm:right-6 z-40 flex items-center gap-2 px-3.5 py-2 rounded-full bg-night/70 hover:bg-burgundy/90 backdrop-blur-md border border-gold-500/40 text-gold-300 text-xs sm:text-sm font-medium shadow-lg transition-all duration-300 hover:scale-105 cursor-pointer">
+        <i class="fa-solid fa-wand-magic-sparkles text-gold-500"></i>
+        <span>Personalizza</span>
+    </button>
+
+    <!-- Contenuto Principale -->
+    <main class="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 py-14 sm:py-16">
+
+        <!-- Intestazione Natalizia -->
+        <header class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+            <div class="inline-flex items-center gap-2 text-gold-300 text-xs sm:text-sm tracking-[0.25em] uppercase mb-2 floating-slow">
+                <i class="fa-solid fa-star text-gold-500 text-xs"></i>
+                <span>Buone Feste</span>
+                <i class="fa-solid fa-star text-gold-500 text-xs"></i>
+            </div>
+            <h1 class="font-script text-5xl sm:text-7xl md:text-8xl text-gold-gradient leading-tight mb-3 drop-shadow">
+                Buon Natale
+            </h1>
+            <p class="font-serif text-base sm:text-lg text-cream/90 tracking-wide">
+                C'è un pensiero speciale che ti aspetta qui sotto...
+            </p>
+        </header>
+
+        <!-- FASE 1: Pacco Regalo da aprire -->
+        <section id="giftStage" class="w-full max-w-md mx-auto flex flex-col items-center justify-center py-6 sm:py-10 transition-all duration-700">
+            <div id="giftBox" class="gift-container shake" role="button" tabindex="0" aria-label="Apri il regalo di Natale">
+                <div class="gift-box-lid">
+                    <div class="gift-bow">
+                        <div class="bow-loop left"></div>
+                        <div class="bow-loop right"></div>
+                        <div class="bow-center"></div>
+                    </div>
+                </div>
+                <div class="gift-box-body"></div>
+            </div>
+
+            <button id="unwrapBtn" class="mt-10 px-8 py-3.5 rounded-full bg-gradient-to-r from-gold-700 via-gold-500 to-gold-300 text-night font-serif font-bold tracking-wider text-sm sm:text-base shadow-[0_0_25px_rgba(212,175,55,0.45)] hover:shadow-[0_0_35px_rgba(212,175,55,0.75)] transition-all duration-300 hover:scale-105 cursor-pointer flex items-center gap-2.5">
+                <i class="fa-solid fa-gift"></i>
+                <span>Scarta il Regalo</span>
+            </button>
+            <p class="text-xs text-gold-300/70 mt-3 italic">Clicca sul pacco o sul pulsante per aprirlo</p>
+        </section>
+
+        <!-- FASE 2: Contenuto Rivelato (Visualizzatore PDF) -->
+        <section id="revealStage" class="hidden w-full max-w-5xl mx-auto">
+            <div class="gold-border bg-night/75 backdrop-blur-xl rounded-2xl p-4 sm:p-6 md:p-8 shadow-2xl">
+                <!-- Intestazione Card PDF -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5 pb-4 border-b border-gold-500/25">
+                    <div>
+                        <h2 id="pdfDisplayTitle" class="font-serif text-xl sm:text-2xl text-gold-300 flex items-center gap-2.5">
+                            <i class="fa-solid fa-file-pdf text-red-400"></i>
+                            <span>Il Tuo Regalo di Natale</span>
+                        </h2>
+                        <p class="text-xs sm:text-sm text-cream/70 mt-1">
+                            Spero che questo pensiero renda il tuo Natale ancora più speciale ✨
+                        </p>
+                    </div>
+
+                    <!-- Pulsanti Azione PDF -->
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <a id="fullscreenBtn" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-burgundy/80 hover:bg-burgundy border border-gold-500/40 text-cream text-xs sm:text-sm font-medium transition-all flex items-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-expand"></i>
+                            <span>Schermo intero</span>
+                        </a>
+                        <a id="downloadBtn" href="#" download="Regalo_di_Natale.pdf" class="px-4 py-2 rounded-lg bg-gradient-to-r from-gold-700 to-gold-500 hover:from-gold-500 hover:to-gold-300 text-night text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 cursor-pointer shadow-md">
+                            <i class="fa-solid fa-download"></i>
+                            <span>Scarica PDF</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Contenitore Iframe PDF responsive -->
+                <div class="relative w-full h-[65vh] sm:h-[75vh] rounded-xl overflow-hidden border border-gold-500/30 bg-white/95 shadow-inner">
+                    <iframe id="pdfViewer" src="" class="w-full h-full" title="Visualizzatore PDF del Regalo di Natale"></iframe>
+                </div>
+
+                <!-- Nota discreta sotto il PDF -->
+                <div class="mt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-cream/60">
+                    <span>Non visualizzi correttamente il documento? Usa il pulsante <strong>Schermo intero</strong> o <strong>Scarica PDF</strong>.</span>
+                    <button id="replayGiftBtn" class="text-gold-300 hover:text-gold-100 underline underline-offset-4 cursor-pointer">
+                        <i class="fa-solid fa-rotate-left mr-1"></i> Richiudi il regalo
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="mt-10 text-center text-xs text-cream/50 font-light">
+            Fatto con affetto per un Magico Natale 🎄
+        </footer>
+    </main>
+
+    <!-- Modale "Personalizza & Pubblica con un piccolo link" -->
+    <div id="customModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="relative w-full max-w-xl max-h-[90vh] overflow-y-auto gold-border bg-night rounded-2xl p-6 sm:p-7 shadow-2xl text-cream">
+            <button id="closeCustomModal" class="absolute top-4 right-4 text-cream/60 hover:text-gold-300 text-xl cursor-pointer" aria-label="Chiudi">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h3 class="font-serif text-2xl text-gold-gradient mb-1">Personalizza il tuo Regalo</h3>
+            <p class="text-xs sm:text-sm text-cream/75 mb-5">
+                Scegli il PDF da mostrare in questa pagina per aggiornare istantaneamente la visualizzazione.
+            </p>
+
+            <!-- Opzione 1: Carica file locale -->
+            <div class="mb-5 p-4 rounded-xl bg-burgundy/30 border border-gold-500/25">
+                <label class="block text-sm font-semibold text-gold-300 mb-2">
+                    <i class="fa-solid fa-upload mr-1.5"></i> 1. Carica un file PDF dal tuo dispositivo
+                </label>
+                <input id="localPdfInput" type="file" accept="application/pdf" class="block w-full text-xs text-cream/80 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-gold-500 file:text-night hover:file:bg-gold-300 cursor-pointer" />
+                <p class="text-[11px] text-cream/60 mt-2">
+                    Nota: il file locale viene caricato solo in questa sessione del browser per provarlo subito.
+                </p>
+            </div>
+
+            <!-- Opzione 2: Link diretto PDF -->
+            <div class="mb-6 p-4 rounded-xl bg-burgundy/30 border border-gold-500/25">
+                <label for="pdfUrlInput" class="block text-sm font-semibold text-gold-300 mb-2">
+                    <i class="fa-solid fa-link mr-1.5"></i> 2. Oppure incolla il link diretto a un PDF
+                </label>
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <input id="pdfUrlInput" type="url" placeholder="https://esempio.com/regalo.pdf" class="flex-1 px-3 py-2 rounded-lg bg-night/90 border border-gold-500/30 text-sm text-cream placeholder-cream/40 focus:outline-none focus:border-gold-500" />
+                    <button id="applyUrlBtn" class="px-4 py-2 rounded-lg bg-gold-500 hover:bg-gold-300 text-night font-semibold text-sm transition cursor-pointer">
+                        Applica
+                    </button>
+                </div>
+                <p class="text-[11px] text-cream/60 mt-2">
+                    Funziona con link diretti <code>.pdf</code>, Google Drive (link di anteprima/embed) o Dropbox (sostituendo <code>dl=0</code> con <code>raw=1</code>).
+                </p>
+            </div>
+
+            <!-- Guida rapida: Come pubblicare con un piccolo link -->
+            <div class="p-4 rounded-xl bg-night/80 border border-gold-500/30">
+                <h4 class="font-serif text-sm text-gold-300 mb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-globe text-gold-500"></i>
+                    <span>Come pubblicare la pagina con un piccolo link</span>
+                </h4>
+                <ol class="list-decimal list-inside space-y-1.5 text-xs text-cream/80 leading-relaxed">
+                    <li>Salva questa pagina come <code>index.html</code> (e metti nella stessa cartella il tuo file PDF, es. <code>regalo.pdf</code>).</li>
+                    <li>Trascina la cartella su <strong class="text-gold-300">Netlify Drop</strong> (<em>app.netlify.com/drop</em>) oppure caricala su <strong class="text-gold-300">GitHub Pages</strong> per ottenere un link pubblico gratuito.</li>
+                    <li>Per un indirizzo ancora più corto e carino da inviare su WhatsApp, accorcialo con <strong class="text-gold-300">TinyURL</strong> (<em>tinyurl.com</em>) o <strong class="text-gold-300">bit.ly</strong>!</li>
+                </ol>
+            </div>
+
+            <!-- Messaggio di conferma discreto -->
+            <div id="customFeedback" class="hidden mt-4 p-2.5 rounded-lg bg-green-900/60 border border-green-500/40 text-green-200 text-xs text-center"></div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           1. EFFETTO NEVE SU CANVAS
+           ========================================================= */
+        const canvas = document.getElementById('snowCanvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let snowflakes = [];
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+
+        function createSnowflakes() {
+            const count = Math.min(120, Math.floor((window.innerWidth * window.innerHeight) / 9500));
+            snowflakes = [];
+            for (let i = 0; i < count; i++) {
+                snowflakes.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    radius: Math.random() * 2.8 + 0.8,
+                    speedY: Math.random() * 1.1 + 0.4,
+                    speedX: Math.random() * 0.6 - 0.3,
+                    opacity: Math.random() * 0.6 + 0.3
+                });
+            }
+        }
+
+        function drawSnow() {
+            ctx.clearRect(0, 0, width, height);
+            for (const flake of snowflakes) {
+                ctx.beginPath();
+                ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(253, 248, 240, ${flake.opacity})`;
+                ctx.fill();
+
+                flake.y += flake.speedY;
+                flake.x += flake.speedX + Math.sin(flake.y * 0.01) * 0.25;
+
+                if (flake.y > height) {
+                    flake.y = -5;
+                    flake.x = Math.random() * width;
+                }
+                if (flake.x > width) flake.x = 0;
+                if (flake.x < 0) flake.x = width;
+            }
+            requestAnimationFrame(drawSnow);
+        }
+
+        /* =========================================================
+           2. LUCINE NATALIZIE IN ALTO
+           ========================================================= */
+        function createLights() {
+            const container = document.getElementById('lightsString');
+            const colors = ['gold', 'red', 'cream'];
+            const count = Math.floor(window.innerWidth / 55);
+            container.innerHTML = '';
+            for (let i = 0; i < count; i++) {
+                const bulb = document.createElement('div');
+                bulb.className = `bulb ${colors[i % colors.length]}`;
+                bulb.style.animationDuration = `${1.6 + Math.random() * 1.4}s`;
+                container.appendChild(bulb);
+            }
+        }
+
+        /* =========================================================
+           3. GESTIONE PDF (PREDEFINITO + PERSONALIZZAZIONE)
+           ========================================================= */
+        // PDF di esempio segnaposto (W3C dummy PDF)
+        const DEFAULT_PDF_URL = 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf';
+        let currentPdfUrl = DEFAULT_PDF_URL;
+
+        const pdfViewer = document.getElementById('pdfViewer');
+        const fullscreenBtn = document.getElementById('fullscreenBtn');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const pdfDisplayTitle = document.getElementById('pdfDisplayTitle').querySelector('span');
+
+        function setPdfSource(url, title = 'Il Tuo Regalo di Natale') {
+            currentPdfUrl = url;
+            pdfViewer.src = url;
+            fullscreenBtn.href = url;
+            downloadBtn.href = url;
+            pdfDisplayTitle.textContent = title;
+        }
+
+        /* =========================================================
+           4. ANIMAZIONE APERTURA PACCO REGALO + CORIANDOLI
+           ========================================================= */
+        const giftBox = document.getElementById('giftBox');
+        const unwrapBtn = document.getElementById('unwrapBtn');
+        const giftStage = document.getElementById('giftStage');
+        const revealStage = document.getElementById('revealStage');
+        const replayGiftBtn = document.getElementById('replayGiftBtn');
+
+        function launchFestiveConfetti() {
+            const colors = ['#d4af37', '#fcf6ba', '#9b111e', '#fdf8f0'];
+            confetti({
+                particleCount: 110,
+                spread: 80,
+                origin: { y: 0.55 },
+                colors: colors,
+                scalar: 1.1
+            });
+            setTimeout(() => {
+                confetti({
+                    particleCount: 60,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0.1, y: 0.6 },
+                    colors: colors
+                });
+                confetti({
+                    particleCount: 60,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 0.9, y: 0.6 },
+                    colors: colors
+                });
+            }, 250);
+        }
+
+        function openGift() {
+            if (giftBox.classList.contains('open')) return;
+            giftBox.classList.remove('shake');
+            giftBox.classList.add('open');
+            unwrapBtn.style.opacity = '0';
+            unwrapBtn.style.pointerEvents = 'none';
+
+            launchFestiveConfetti();
+
+            setTimeout(() => {
+                giftStage.classList.add('hidden');
+                revealStage.classList.remove('hidden');
+                revealStage.classList.add('fade-in-up');
+                // Assicura che il PDF sia caricato
+                if (!pdfViewer.src || pdfViewer.src === window.location.href) {
+                    setPdfSource(currentPdfUrl);
+                }
+            }, 750);
+        }
+
+        giftBox.addEventListener('click', openGift);
+        giftBox.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') openGift();
+        });
+        unwrapBtn.addEventListener('click', openGift);
+
+        replayGiftBtn.addEventListener('click', () => {
+            revealStage.classList.add('hidden');
+            revealStage.classList.remove('fade-in-up');
+            giftStage.classList.remove('hidden');
+            giftBox.classList.remove('open');
+            giftBox.classList.add('shake');
+            unwrapBtn.style.opacity = '1';
+            unwrapBtn.style.pointerEvents = 'auto';
+        });
+
+        /* =========================================================
+           5. MODALE "PERSONALIZZA"
+           ========================================================= */
+        const customModal = document.getElementById('customModal');
+        const openCustomModalBtn = document.getElementById('openCustomModal');
+        const closeCustomModalBtn = document.getElementById('closeCustomModal');
+        const localPdfInput = document.getElementById('localPdfInput');
+        const pdfUrlInput = document.getElementById('pdfUrlInput');
+        const applyUrlBtn = document.getElementById('applyUrlBtn');
+        const customFeedback = document.getElementById('customFeedback');
+
+        function showFeedback(message, isError = false) {
+            customFeedback.textContent = message;
+            customFeedback.className = isError
+                ? 'mt-4 p-2.5 rounded-lg bg-red-900/60 border border-red-500/40 text-red-200 text-xs text-center'
+                : 'mt-4 p-2.5 rounded-lg bg-green-900/60 border border-green-500/40 text-green-200 text-xs text-center';
+            customFeedback.classList.remove('hidden');
+        }
+
+        openCustomModalBtn.addEventListener('click', () => {
+            customModal.classList.remove('hidden');
+            customFeedback.classList.add('hidden');
+        });
+
+        closeCustomModalBtn.addEventListener('click', () => {
+            customModal.classList.add('hidden');
+        });
+
+        customModal.addEventListener('click', (e) => {
+            if (e.target === customModal) customModal.classList.add('hidden');
+        });
+
+        // Caricamento PDF locale
+        localPdfInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            if (file.type !== 'application/pdf') {
+                showFeedback('Per favore seleziona un file PDF valido.', true);
+                return;
+            }
+            const blobUrl = URL.createObjectURL(file);
+            setPdfSource(blobUrl, file.name.replace(/\.pdf$/i, ''));
+            showFeedback('PDF locale caricato! Chiudi la finestra per visualizzarlo.');
+            // Se il regalo è ancora chiuso, apriamolo automaticamente per mostrare il risultato
+            if (revealStage.classList.contains('hidden')) {
+                setTimeout(() => {
+                    customModal.classList.add('hidden');
+                    openGift();
+                }, 800);
+            }
+        });
+
+        // Applicazione URL esterno PDF
+        applyUrlBtn.addEventListener('click', () => {
+            const url = pdfUrlInput.value.trim();
+            if (!url) {
+                showFeedback('Inserisci un link valido a un file PDF.', true);
+                return;
+            }
+            try {
+                new URL(url);
+            } catch {
+                showFeedback('L’indirizzo inserito non sembra essere un URL valido.', true);
+                return;
+            }
+            setPdfSource(url, 'Il Tuo Regalo di Natale');
+            showFeedback('Link del PDF aggiornato con successo!');
+            if (revealStage.classList.contains('hidden')) {
+                setTimeout(() => {
+                    customModal.classList.add('hidden');
+                    openGift();
+                }, 800);
+            }
+        });
+
+        /* =========================================================
+           INIZIALIZZAZIONE
+           ========================================================= */
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            createSnowflakes();
+            createLights();
+        });
+
+        window.onload = () => {
+            resizeCanvas();
+            createSnowflakes();
+            createLights();
+            drawSnow();
+            setPdfSource(DEFAULT_PDF_URL);
+        };
+    </script>
+</body>
+</html>
