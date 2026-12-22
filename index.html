@@ -2,8 +2,8 @@
 <html lang="it">
 <head>
     <meta charset="UTF-8">
-    <meta name="robots" content="noindex, nofollow">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
     <title>Un Regalo di Natale per Te ✨</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -281,12 +281,6 @@
     <!-- Ghirlanda di lucine natalizie in alto -->
     <div class="lights-string" id="lightsString" aria-hidden="true"></div>
 
-    <!-- Pulsante discreto "Personalizza" in alto a destra -->
-    <button id="openCustomModal" class="fixed top-6 right-4 sm:right-6 z-40 flex items-center gap-2 px-3.5 py-2 rounded-full bg-night/70 hover:bg-burgundy/90 backdrop-blur-md border border-gold-500/40 text-gold-300 text-xs sm:text-sm font-medium shadow-lg transition-all duration-300 hover:scale-105 cursor-pointer">
-        <i class="fa-solid fa-wand-magic-sparkles text-gold-500"></i>
-        <span>Personalizza</span>
-    </button>
-
     <!-- Contenuto Principale -->
     <main class="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 py-14 sm:py-16">
 
@@ -325,43 +319,32 @@
             <p class="text-xs text-gold-300/70 mt-3 italic">Clicca sul pacco o sul pulsante per aprirlo</p>
         </section>
 
-        <!-- FASE 2: Contenuto Rivelato (Visualizzatore PDF) -->
-        <section id="revealStage" class="hidden w-full max-w-5xl mx-auto">
-            <div class="gold-border bg-night/75 backdrop-blur-xl rounded-2xl p-4 sm:p-6 md:p-8 shadow-2xl">
-                <!-- Intestazione Card PDF -->
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5 pb-4 border-b border-gold-500/25">
-                    <div>
-                        <h2 id="pdfDisplayTitle" class="font-serif text-xl sm:text-2xl text-gold-300 flex items-center gap-2.5">
-                            <i class="fa-solid fa-file-pdf text-red-400"></i>
-                            <span>Il Tuo Regalo di Natale</span>
-                        </h2>
-                        <p class="text-xs sm:text-sm text-cream/70 mt-1">
-                            Spero che questo pensiero renda il tuo Natale ancora più speciale ✨
-                        </p>
-                    </div>
-
-                    <!-- Pulsanti Azione PDF -->
-                    <div class="flex flex-wrap items-center gap-2.5">
-                        <a id="fullscreenBtn" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-burgundy/80 hover:bg-burgundy border border-gold-500/40 text-cream text-xs sm:text-sm font-medium transition-all flex items-center gap-2 cursor-pointer">
-                            <i class="fa-solid fa-expand"></i>
-                            <span>Schermo intero</span>
-                        </a>
-                        <a id="downloadBtn" href="#" download="Regalo_di_Natale.pdf" class="px-4 py-2 rounded-lg bg-gradient-to-r from-gold-700 to-gold-500 hover:from-gold-500 hover:to-gold-300 text-night text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 cursor-pointer shadow-md">
-                            <i class="fa-solid fa-download"></i>
-                            <span>Scarica PDF</span>
-                        </a>
-                    </div>
+        <!-- FASE 2: Contenuto Rivelato (Link Google Drive) -->
+        <section id="revealStage" class="hidden w-full max-w-xl mx-auto">
+            <div class="gold-border bg-night/80 backdrop-blur-xl rounded-2xl p-6 sm:p-10 shadow-2xl text-center">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-burgundy/80 border border-gold-500/40 text-gold-300 text-2xl mb-5 shadow-lg">
+                    <i class="fa-brands fa-google-drive"></i>
                 </div>
 
-                <!-- Contenitore Iframe PDF responsive -->
-                <div class="relative w-full h-[65vh] sm:h-[75vh] rounded-xl overflow-hidden border border-gold-500/30 bg-white/95 shadow-inner">
-                    <iframe id="pdfViewer" src="https://drive.google.com/file/d/12s7I8xlz4dIrxfnOwGDobeAU6NzFD_Uv/view?usp=drive_link" class="w-full h-full" title="Visualizzatore PDF del Regalo di Natale"></iframe>
-                </div>
+                <h2 class="font-serif text-2xl sm:text-3xl text-gold-gradient mb-3">
+                    Il Tuo Regalo è Pronto
+                </h2>
+                <p class="text-sm sm:text-base text-cream/85 leading-relaxed mb-7">
+                    Spero che questo pensiero renda il tuo Natale ancora più speciale ✨<br>
+                    Apri il documento su Google Drive usando il pulsante qui sotto.
+                </p>
 
-                <!-- Nota discreta sotto il PDF -->
-                <div class="mt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-cream/60">
-                    <span>Non visualizzi correttamente il documento? Usa il pulsante <strong>Schermo intero</strong> o <strong>Scarica PDF</strong>.</span>
-                    <button id="replayGiftBtn" class="text-gold-300 hover:text-gold-100 underline underline-offset-4 cursor-pointer">
+                <a id="driveLinkBtn" href="https://drive.google.com/file/d/TUO_ID_FILE_DRIVE/view" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-gold-700 via-gold-500 to-gold-300 text-night font-serif font-bold tracking-wider text-sm sm:text-base shadow-[0_0_25px_rgba(212,175,55,0.45)] hover:shadow-[0_0_35px_rgba(212,175,55,0.75)] transition-all duration-300 hover:scale-105">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    <span>Apri il Regalo su Drive</span>
+                </a>
+
+                <p class="text-xs text-cream/60 mt-5">
+                    Se Drive ti chiede l'accesso, assicurati di aver effettuato l'accesso con l'account autorizzato.
+                </p>
+
+                <div class="mt-7 pt-5 border-t border-gold-500/20">
+                    <button id="replayGiftBtn" class="text-gold-300 hover:text-gold-100 text-xs underline underline-offset-4 cursor-pointer">
                         <i class="fa-solid fa-rotate-left mr-1"></i> Richiudi il regalo
                     </button>
                 </div>
@@ -373,63 +356,6 @@
             Fatto con affetto per un Magico Natale 🎄
         </footer>
     </main>
-
-    <!-- Modale "Personalizza & Pubblica con un piccolo link" -->
-    <div id="customModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-        <div class="relative w-full max-w-xl max-h-[90vh] overflow-y-auto gold-border bg-night rounded-2xl p-6 sm:p-7 shadow-2xl text-cream">
-            <button id="closeCustomModal" class="absolute top-4 right-4 text-cream/60 hover:text-gold-300 text-xl cursor-pointer" aria-label="Chiudi">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-
-            <h3 class="font-serif text-2xl text-gold-gradient mb-1">Personalizza il tuo Regalo</h3>
-            <p class="text-xs sm:text-sm text-cream/75 mb-5">
-                Scegli il PDF da mostrare in questa pagina per aggiornare istantaneamente la visualizzazione.
-            </p>
-
-            <!-- Opzione 1: Carica file locale -->
-            <div class="mb-5 p-4 rounded-xl bg-burgundy/30 border border-gold-500/25">
-                <label class="block text-sm font-semibold text-gold-300 mb-2">
-                    <i class="fa-solid fa-upload mr-1.5"></i> 1. Carica un file PDF dal tuo dispositivo
-                </label>
-                <input id="localPdfInput" type="file" accept="application/pdf" class="block w-full text-xs text-cream/80 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-gold-500 file:text-night hover:file:bg-gold-300 cursor-pointer" />
-                <p class="text-[11px] text-cream/60 mt-2">
-                    Nota: il file locale viene caricato solo in questa sessione del browser per provarlo subito.
-                </p>
-            </div>
-
-            <!-- Opzione 2: Link diretto PDF -->
-            <div class="mb-6 p-4 rounded-xl bg-burgundy/30 border border-gold-500/25">
-                <label for="pdfUrlInput" class="block text-sm font-semibold text-gold-300 mb-2">
-                    <i class="fa-solid fa-link mr-1.5"></i> 2. Oppure incolla il link diretto a un PDF
-                </label>
-                <div class="flex flex-col sm:flex-row gap-2">
-                    <input id="pdfUrlInput" type="url" placeholder="https://esempio.com/regalo.pdf" class="flex-1 px-3 py-2 rounded-lg bg-night/90 border border-gold-500/30 text-sm text-cream placeholder-cream/40 focus:outline-none focus:border-gold-500" />
-                    <button id="applyUrlBtn" class="px-4 py-2 rounded-lg bg-gold-500 hover:bg-gold-300 text-night font-semibold text-sm transition cursor-pointer">
-                        Applica
-                    </button>
-                </div>
-                <p class="text-[11px] text-cream/60 mt-2">
-                    Funziona con link diretti <code>.pdf</code>, Google Drive (link di anteprima/embed) o Dropbox (sostituendo <code>dl=0</code> con <code>raw=1</code>).
-                </p>
-            </div>
-
-            <!-- Guida rapida: Come pubblicare con un piccolo link -->
-            <div class="p-4 rounded-xl bg-night/80 border border-gold-500/30">
-                <h4 class="font-serif text-sm text-gold-300 mb-2 flex items-center gap-2">
-                    <i class="fa-solid fa-globe text-gold-500"></i>
-                    <span>Come pubblicare la pagina con un piccolo link</span>
-                </h4>
-                <ol class="list-decimal list-inside space-y-1.5 text-xs text-cream/80 leading-relaxed">
-                    <li>Salva questa pagina come <code>index.html</code> (e metti nella stessa cartella il tuo file PDF, es. <code>regalo.pdf</code>).</li>
-                    <li>Trascina la cartella su <strong class="text-gold-300">Netlify Drop</strong> (<em>app.netlify.com/drop</em>) oppure caricala su <strong class="text-gold-300">GitHub Pages</strong> per ottenere un link pubblico gratuito.</li>
-                    <li>Per un indirizzo ancora più corto e carino da inviare su WhatsApp, accorcialo con <strong class="text-gold-300">TinyURL</strong> (<em>tinyurl.com</em>) o <strong class="text-gold-300">bit.ly</strong>!</li>
-                </ol>
-            </div>
-
-            <!-- Messaggio di conferma discreto -->
-            <div id="customFeedback" class="hidden mt-4 p-2.5 rounded-lg bg-green-900/60 border border-green-500/40 text-green-200 text-xs text-center"></div>
-        </div>
-    </div>
 
     <script>
         /* =========================================================
@@ -498,24 +424,11 @@
         }
 
         /* =========================================================
-           3. GESTIONE PDF (PREDEFINITO + PERSONALIZZAZIONE)
+           3. LINK GOOGLE DRIVE DEL REGALO
            ========================================================= */
-        // PDF di esempio segnaposto (W3C dummy PDF)
-        const DEFAULT_PDF_URL = 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf';
-        let currentPdfUrl = DEFAULT_PDF_URL;
-
-        const pdfViewer = document.getElementById('pdfViewer');
-        const fullscreenBtn = document.getElementById('fullscreenBtn');
-        const downloadBtn = document.getElementById('downloadBtn');
-        const pdfDisplayTitle = document.getElementById('pdfDisplayTitle').querySelector('span');
-
-        function setPdfSource(url, title = 'Il Tuo Regalo di Natale') {
-            currentPdfUrl = url;
-            pdfViewer.src = url;
-            fullscreenBtn.href = url;
-            downloadBtn.href = url;
-            pdfDisplayTitle.textContent = title;
-        }
+        const DRIVE_PDF_URL = 'https://drive.google.com/file/d/TUO_ID_FILE_DRIVE/view';
+        const driveLinkBtn = document.getElementById('driveLinkBtn');
+        driveLinkBtn.href = DRIVE_PDF_URL;
 
         /* =========================================================
            4. ANIMAZIONE APERTURA PACCO REGALO + CORIANDOLI
@@ -566,10 +479,6 @@
                 giftStage.classList.add('hidden');
                 revealStage.classList.remove('hidden');
                 revealStage.classList.add('fade-in-up');
-                // Assicura che il PDF sia caricato
-                if (!pdfViewer.src || pdfViewer.src === window.location.href) {
-                    setPdfSource(currentPdfUrl);
-                }
             }, 750);
         }
 
@@ -590,81 +499,6 @@
         });
 
         /* =========================================================
-           5. MODALE "PERSONALIZZA"
-           ========================================================= */
-        const customModal = document.getElementById('customModal');
-        const openCustomModalBtn = document.getElementById('openCustomModal');
-        const closeCustomModalBtn = document.getElementById('closeCustomModal');
-        const localPdfInput = document.getElementById('localPdfInput');
-        const pdfUrlInput = document.getElementById('pdfUrlInput');
-        const applyUrlBtn = document.getElementById('applyUrlBtn');
-        const customFeedback = document.getElementById('customFeedback');
-
-        function showFeedback(message, isError = false) {
-            customFeedback.textContent = message;
-            customFeedback.className = isError
-                ? 'mt-4 p-2.5 rounded-lg bg-red-900/60 border border-red-500/40 text-red-200 text-xs text-center'
-                : 'mt-4 p-2.5 rounded-lg bg-green-900/60 border border-green-500/40 text-green-200 text-xs text-center';
-            customFeedback.classList.remove('hidden');
-        }
-
-        openCustomModalBtn.addEventListener('click', () => {
-            customModal.classList.remove('hidden');
-            customFeedback.classList.add('hidden');
-        });
-
-        closeCustomModalBtn.addEventListener('click', () => {
-            customModal.classList.add('hidden');
-        });
-
-        customModal.addEventListener('click', (e) => {
-            if (e.target === customModal) customModal.classList.add('hidden');
-        });
-
-        // Caricamento PDF locale
-        localPdfInput.addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (!file) return;
-            if (file.type !== 'application/pdf') {
-                showFeedback('Per favore seleziona un file PDF valido.', true);
-                return;
-            }
-            const blobUrl = URL.createObjectURL(file);
-            setPdfSource(blobUrl, file.name.replace(/\.pdf$/i, ''));
-            showFeedback('PDF locale caricato! Chiudi la finestra per visualizzarlo.');
-            // Se il regalo è ancora chiuso, apriamolo automaticamente per mostrare il risultato
-            if (revealStage.classList.contains('hidden')) {
-                setTimeout(() => {
-                    customModal.classList.add('hidden');
-                    openGift();
-                }, 800);
-            }
-        });
-
-        // Applicazione URL esterno PDF
-        applyUrlBtn.addEventListener('click', () => {
-            const url = pdfUrlInput.value.trim();
-            if (!url) {
-                showFeedback('Inserisci un link valido a un file PDF.', true);
-                return;
-            }
-            try {
-                new URL(url);
-            } catch {
-                showFeedback('L’indirizzo inserito non sembra essere un URL valido.', true);
-                return;
-            }
-            setPdfSource(url, 'Il Tuo Regalo di Natale');
-            showFeedback('Link del PDF aggiornato con successo!');
-            if (revealStage.classList.contains('hidden')) {
-                setTimeout(() => {
-                    customModal.classList.add('hidden');
-                    openGift();
-                }, 800);
-            }
-        });
-
-        /* =========================================================
            INIZIALIZZAZIONE
            ========================================================= */
         window.addEventListener('resize', () => {
@@ -678,7 +512,6 @@
             createSnowflakes();
             createLights();
             drawSnow();
-            setPdfSource(DEFAULT_PDF_URL);
         };
     </script>
 </body>
